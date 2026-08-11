@@ -40,14 +40,18 @@ function load_mailbox(mailbox) {
       } else {
         data.forEach(email => {
           const div = document.createElement('div');
+          div.style.border = '1px solid #ccc';
+          div.style.padding = '10px';
+          div.style.marginBottom = '5px';
+          div.style.cursor = 'pointer';
           div.innerHTML = `${email.sender} - ${email.subject} - ${email.timestamp}`;
-          if (!email.read) {
-            div.style.fontWeight = 'bold';
+          if (email.read) {
+            div.style.backgroundColor = '#f0f0f0';
           } else {
-            div.style.fontWeight = 'normal';
+            div.style.backgroundColor = 'white';
           }
           div.addEventListener('click', () => {
-            view_email(email.id);
+            view_email(email.id, mailbox);
           });
           emailsView.append(div);
         });
@@ -76,12 +80,12 @@ function send_email(event) {
         alert(data.error);
       } else {
         alert(data.message);
-        load_mailbox('inbox');
+        load_mailbox('sent');
       }
     });
 }
 
-function view_email(id) {
+function view_email(id, mailbox) {
   fetch(`/emails/${id}`)
   .then(response => response.json())
   .then(data => {
@@ -118,19 +122,28 @@ function view_email(id) {
       `On ${data.timestamp} ${data.sender} wrote:\n${data.body}`;});
       emailsView.append(replyButton);
 
-      const button = document.createElement('button');
-      if (data.archived) {
-        button.textContent = 'Unarchive';
-      } else {
-        button.textContent = 'Archive';
+      if (mailbox !== 'sent') {
+        const button = document.createElement('button');
+
+        if (data.archived) {
+          button.textContent = 'Unarchive';
+        } else {
+          button.textContent = 'Archive';
+        }
+
+        button.addEventListener('click', () => {
+          fetch(`/emails/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify({
+              archived: !data.archived
+            })
+          })
+          .then(() => {
+            load_mailbox('inbox');
+          });
+        });
+
+        emailsView.append(button);
       }
-      button.addEventListener('click', () => {
-        fetch(`/emails/${id}`, {
-          method: 'PUT',
-          body: JSON.stringify({
-            archived: !data.archived})})
-        .then(() => {
-        load_mailbox('inbox')});
-      });
-      emailsView.append(button)});
+    });
 }
