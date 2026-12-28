@@ -7,7 +7,7 @@ Mail lets registered users send messages to each other inside the app — no pag
 > This project is an implementation of **Harvard CS50W — Project 3: Mail**.
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-3.1+-092E20?logo=django&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.2.20-092E20?logo=django&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-4.4.1-7952B3?logo=bootstrap&logoColor=white)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
@@ -103,16 +103,11 @@ python -m venv venv
 venv\Scripts\activate
 ```
 
-**3. Install Django**
+**3. Install dependencies**
 
 ```bash
-pip install Django
+pip install -r requirements.txt
 ```
-
-> 💡 Tip: After installing, freeze your environment for reproducibility:
-> ```bash
-> pip freeze > requirements.txt
-> ```
 
 **4. Apply migrations**
 
@@ -259,7 +254,7 @@ Before deploying anywhere public, you should:
 ## 🚧 Limitations & Roadmap
 
 - [ ] No real email delivery (no SMTP / IMAP) — messages stay inside the app
-- [ ] Add `requirements.txt` and pin the Django version
+- [x] Add `requirements.txt` and pin the Django version
 - [ ] Add automated tests (`mail/tests.py` is currently an empty stub)
 - [ ] Add search and filtering
 - [ ] Add pagination for large mailboxes
